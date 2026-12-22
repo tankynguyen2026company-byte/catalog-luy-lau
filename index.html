@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catalog Trống Đồng Gốm Luy Lâu</title>
 <meta name="claude:search" content="Catalog điện tử dạng lật sách cho sản phẩm Trống Đồng Gốm Luy Lâu. Người xem lật từng trang như cuốn catalog in, có thể phóng to trang để đọc. Tông đỏ đậm, vàng kim, chữ có chân và hoa văn mặt trống đồng. Còn gọi là flipbook, sách lật, brochure sản phẩm gốm.">
+<link rel="icon" href="img/logo-red.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -32,7 +33,7 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
 .leaf.flipped{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
-.view:not(.single) .face{box-shadow:0 14px 40px #0008}
+.view:not(.single) .face{box-shadow:0 10px 26px #0007}
 .face.back{transform:rotateY(180deg)}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50}
 .face.front::after{background:linear-gradient(90deg,#0000002e,#0000 7%,#0000 93%,#ffffff14)}
@@ -93,7 +94,7 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .p2-hero img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .p2-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#1d2b0c99 100%)}
 .p2-hero figcaption{position:absolute;left:0;right:0;bottom:2.4cqw;text-align:center;color:#fff;z-index:2;text-shadow:0 .3cqw 1.2cqw #000a}
-.p2-hero span{display:block;font:600 5.4cqw/1 "Playfair Display",serif;margin-bottom:.8cqw}
+.p2-hero span{display:block;font:600 5.4cqw/1 "Playfair Display",serif;margin-bottom:3cqw}
 .p2-hero strong{display:block;font:600 13.5cqw/1 Cinzel,serif;letter-spacing:.05em}
 .pg .p2-intro{position:absolute;left:8cqw;top:51cqw;width:57cqw;font-size:2.95cqw}
 .p2-drum{right:3cqw;top:57cqw;width:31cqw;filter:drop-shadow(0 1.4cqw 1.2cqw #0004)}
@@ -119,7 +120,7 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .p4-h span{display:block;font-size:.8em;padding-left:15cqw}
 .p4-lid{left:39cqw;top:44cqw;width:55cqw;filter:drop-shadow(0 1.5cqw 1.6cqw #0005)}
 .p4-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.p4-arc text{font:400 2.15px "EB Garamond",serif;fill:#2b1a19}
+.p4-arc text{font:500 2.35px "EB Garamond",serif;fill:#2b1a19}
 .pg .p4-text{position:absolute;left:6cqw;top:69cqw;width:32cqw;font-size:2.7cqw;line-height:1.42}
 .p4-corner{left:-14cqw;top:122cqw;width:42cqw;filter:drop-shadow(0 1cqw 1.4cqw #0004)}
 .p4-box{position:absolute;right:4cqw;bottom:4.5cqw;width:55cqw;padding:3.6cqw 4cqw;box-shadow:0 .6cqw 1.6cqw #0003}
@@ -138,7 +139,7 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .p5-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 30%)}
 .pg .p5-quote{position:absolute;right:5cqw;top:39cqw;z-index:2;text-align:right;color:#fff;font:italic 400 3.3cqw/1.25 "Playfair Display",serif;text-shadow:0 .2cqw .8cqw #000c}
 .p5-box{position:absolute;left:0;width:46cqw;top:115cqw;padding:3.4cqw 3cqw 3.4cqw 6cqw}
-.pg .p5-box p{color:#fff;font:italic 400 4.2cqw/1.25 "Playfair Display",serif;text-shadow:0 .2cqw .6cqw #0006}
+.pg .p5-box p{color:#fff;font:italic 400 3.7cqw/1.25 "Playfair Display",serif;text-shadow:0 .2cqw .6cqw #0006}
 
 /* p6 */
 .p6-h{position:absolute;left:7cqw;top:5cqw}
@@ -157,11 +158,11 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 /* p7 */
 .p7-strip{position:absolute;left:0;top:0;bottom:0;width:16cqw}
 .p7 img{object-fit:cover;box-shadow:0 .5cqw 1.4cqw #0003}
-.g1{left:20cqw;top:8cqw;width:34cqw;height:34cqw}
-.g2{left:20cqw;top:44cqw;width:34cqw;height:36cqw}
-.g3{left:20cqw;top:82cqw;width:34cqw;height:42cqw}
-.g4{left:56.5cqw;top:16cqw;width:38cqw;height:64cqw}
-.g5{left:56.5cqw;top:82cqw;width:38cqw;height:42cqw}
+.g1{left:20cqw;top:13cqw;width:34cqw;height:34cqw}
+.g2{left:20cqw;top:49cqw;width:34cqw;height:36cqw}
+.g3{left:20cqw;top:87cqw;width:34cqw;height:42cqw}
+.g4{left:56.5cqw;top:21cqw;width:38cqw;height:64cqw}
+.g5{left:56.5cqw;top:87cqw;width:38cqw;height:42cqw}
 
 /* p8 back */
 .back8 .motif{left:38cqw;top:-8cqw;width:112cqw;opacity:.42}
@@ -247,9 +248,9 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
     <path id="a1" d="M26.5 63 A39.5 28.5 0 0 1 105.5 63" fill="none"/>
     <path id="a2" d="M29.5 63 A36.5 25.5 0 0 1 102.5 63" fill="none"/>
     <path id="a3" d="M32.5 63 A33.5 22.5 0 0 1 99.5 63" fill="none"/>
-    <text><textPath href="#a1" startOffset="45%" text-anchor="middle">Trống đồng gốm Luy Lâu thể hiện sự gặp gỡ giữa hình tượng trống đồng Việt Nam</textPath></text>
-    <text><textPath href="#a2" startOffset="45%" text-anchor="middle">và bản sắc của dòng gốm vùng Kinh Bắc. Chất gốm mộc mạc mang đến cảm giác gần gũi,</textPath></text>
-    <text><textPath href="#a3" startOffset="45%" text-anchor="middle">trong khi dáng trống gợi vẻ trang trọng cho không gian trưng bày.</textPath></text>
+    <text><textPath href="#a1" startOffset="44%" text-anchor="middle">Trống đồng gốm Luy Lâu thể hiện sự gặp gỡ giữa hình tượng trống đồng Việt Nam</textPath></text>
+    <text><textPath href="#a2" startOffset="44%" text-anchor="middle">và bản sắc của dòng gốm vùng Kinh Bắc. Chất gốm mộc mạc mang đến cảm giác gần gũi,</textPath></text>
+    <text><textPath href="#a3" startOffset="44%" text-anchor="middle">trong khi dáng trống gợi vẻ trang trọng cho không gian trưng bày.</textPath></text>
   </svg>
   <p class="p4-text just dc">Gốm Luy Lâu được biết đến với sắc men xanh ôliu trầm ấm. Khi hiện diện trên dáng trống, màu men và bề mặt gốm tạo nên cách cảm nhận riêng: vừa gợi nét xưa, vừa phù hợp với không gian sống đương đại. Người thưởng thức có thể ngắm sản phẩm từ nhiều góc để cảm nhận sự hòa hợp giữa hình khối và chất liệu.</p>
   <img class="p4-corner" src="img/drum-front-2.webp" alt="">
@@ -352,14 +353,16 @@ function build(cat){
 function layout(){
   const r=main.getBoundingClientRect();
   const aw=r.width-24,ah=r.height-12;
+  const was=single;
   single=innerWidth<760||aw/ah<1.05;
+  if(single&&!was&&W)cur=Math.max(1,Math.min(pages.length,k*2));
   W=Math.floor(single?Math.min(aw,ah/1.4142):Math.min(aw/2,ah/1.4142));
   W=Math.max(W,200);
   book.style.setProperty('--w',W+'px');
   view.classList.toggle('single',single);
   view.style.width=(single?W:W*2)+'px';
   view.style.height=Math.round(W*1.4142)+'px';
-  if(single)k=Math.floor(cur/2);else cur=Math.max(1,k*2);
+  if(single)k=Math.floor(cur/2);
 }
 
 function render(instant){
