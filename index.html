@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog Trống Đồng Gốm Luy Lâu</title>
+<meta name="claude:search" content="Catalog điện tử dạng lật sách cho sản phẩm Trống Đồng Gốm Luy Lâu. Người xem lật từng trang như cuốn catalog in, có thể phóng to trang để đọc. Tông đỏ đậm, vàng kim, chữ có chân và hoa văn mặt trống đồng. Còn gọi là flipbook, sách lật, brochure sản phẩm gốm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--maroon:#5f1b23;--maroon-d:#3e1016;--wine:#4a1f22;--gold:#d8a948;--gold-l:#f0cf86;--gold-d:#a9771f;--paper:#f7f5f1;--cream:#f3e7d3;--bg:#24100f;--ink:#2b1a19}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 40%,#3a1618 0%,var(--bg) 70%);color:var(--cream);font:16px/1.5 "EB Garamond",Georgia,serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+
+/* top bar */
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+header img{width:34px;height:34px;border-radius:5px}
+header h1{font:600 17px/1.2 "Playfair Display",serif;margin:0;color:var(--gold-l);letter-spacing:.01em}
+nav{display:flex;gap:8px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;color:var(--cream);text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff2a;min-height:40px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--gold);color:#3a1413;border-color:var(--gold);font-weight:600}
+
+/* stage */
+main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
+.view{position:relative;overflow:visible}
+.view.single{overflow:hidden;border-radius:2px;box-shadow:0 18px 50px #0009}
+.book{position:absolute;top:0;left:0;width:calc(var(--w)*2);height:calc(var(--w)*1.4142);perspective:calc(var(--w)*5);transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.view:not(.single) .face{box-shadow:0 14px 40px #0008}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50}
+.face.front::after{background:linear-gradient(90deg,#0000002e,#0000 7%,#0000 93%,#ffffff14)}
+.face.back::after{background:linear-gradient(270deg,#0000002e,#0000 7%,#0000 93%,#ffffff14)}
+.face.front.first::after,.face.back.last::after{background:linear-gradient(90deg,#ffffff10,#0000 10%)}
+
+/* controls */
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px 14px;flex-wrap:wrap}
+.bar button{background:#ffffff12;border:1px solid #ffffff30;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.bar button:hover:not(:disabled){background:#ffffff22}
+.bar button:disabled{opacity:.35;cursor:default}
+#where{min-width:10em;text-align:center;color:var(--gold-l);font-size:16px}
+.hint{font-size:14px;color:#e8d6c2a8;text-align:center;margin:0 0 8px}
+
+/* zoom */
+.zoom{position:fixed;inset:0;background:#120707f2;z-index:200;overflow:auto;display:none;padding:56px 12px 24px}
+.zoom.open{display:block}
+.zoom .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.zoom .pgbox{width:clamp(600px,94vw,860px);aspect-ratio:1/1.4142;position:relative;background:var(--paper);overflow:hidden;box-shadow:0 10px 40px #000a}
+.zoom .x{position:fixed;top:10px;right:12px;background:var(--gold);color:#3a1413;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer;z-index:2}
+
+/* ========== PAGE SYSTEM (all sizes in cqw: 100cqw = page width) ========== */
+.pg{position:absolute;inset:0;container-type:size;overflow:hidden;color:var(--ink);font-family:"EB Garamond",Georgia,serif}
+.pg *{margin:0}
+.pg img{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
+.pg p{font-size:3cqw;line-height:1.45}
+.paper{background:var(--paper) radial-gradient(90% 70% at 70% 30%,#fff 0%,#0000 70%)}
+.maroon{background:linear-gradient(160deg,#6e212a 0%,var(--maroon) 45%,var(--maroon-d) 100%);color:var(--cream)}
+.motif{position:absolute;aspect-ratio:1;background:linear-gradient(140deg,var(--gold-l),var(--gold-d));-webkit-mask:url(img/pattern-drum.webp) center/contain no-repeat;mask:url(img/pattern-drum.webp) center/contain no-repeat}
+.seal{position:absolute;aspect-ratio:351/387;background:currentColor;-webkit-mask:url(img/logo-mark.png) center/contain no-repeat;mask:url(img/logo-mark.png) center/contain no-repeat}
+.just{text-align:justify;hyphens:none}
+.dc::first-letter{float:left;font:700 3.15em/.78 "Playfair Display",serif;color:var(--wine);margin:.06em .07em 0 0}
+.gold-marble{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .018' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 0 .6 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .33 0 0 0 0 .06 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/60cqw,
+ radial-gradient(80% 90% at 30% 30%,#e6bb4c 0%,#cf9f33 45%,#b07f21 100%)}
+.white-marble{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .014' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .35 0 0 0 0 .2 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/70cqw,
+ linear-gradient(160deg,#fbfaf8,#eeebe6)}
+.goldtext{background:linear-gradient(180deg,#fbe3a4 0%,#e2b252 45%,#b9862c 60%,#f0cf86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abs{position:absolute}
+
+/* p1 cover */
+.cover .motif{left:-46cqw;top:6cqw;width:92cqw;opacity:.16}
+.cv-top{position:absolute;top:6cqw;left:0;right:0;text-align:center;color:var(--cream)}
+.cv-top .seal{position:relative;display:block;width:7.2cqw;margin:0 auto 1.6cqw}
+.cv-top b{font:500 3.1cqw/1 Cinzel,serif;letter-spacing:.22em;padding-left:.22em}
+.cv-title{position:absolute;top:20cqw;left:0;right:0;text-align:center;font:700 12.2cqw/1 "Playfair Display",serif;letter-spacing:.01em;filter:drop-shadow(0 .4cqw .5cqw #0006)}
+.pg .cv-sub{position:absolute;top:35cqw;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:3cqw;font:600 5.5cqw/1 "Playfair Display",serif;letter-spacing:.06em;color:#fbf2e2}
+.cv-sub i{width:9cqw;height:.35cqw;background:linear-gradient(90deg,#0000,var(--gold));position:relative}
+.cv-sub i:last-child{transform:scaleX(-1)}
+.cv-sub i::after{content:"";position:absolute;right:-.6cqw;top:-.8cqw;width:1.9cqw;height:1.9cqw;background:var(--gold);transform:rotate(45deg) scale(.7)}
+.pg .cv-tag{position:absolute;top:46cqw;left:0;right:0;text-align:center;font:italic 400 3.7cqw/1.2 "Playfair Display",serif;color:#f6e7c8}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:46cqw}
+.cv-drum{left:11cqw;width:78cqw;bottom:9cqw;filter:drop-shadow(0 2.2cqw 2cqw #0008)}
+
+/* p2 */
+.p2-hero{position:absolute;left:0;top:0;width:100%;height:47cqw;overflow:hidden}
+.p2-hero img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.p2-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#1d2b0c99 100%)}
+.p2-hero figcaption{position:absolute;left:0;right:0;bottom:2.4cqw;text-align:center;color:#fff;z-index:2;text-shadow:0 .3cqw 1.2cqw #000a}
+.p2-hero span{display:block;font:600 5.4cqw/1 "Playfair Display",serif;margin-bottom:.8cqw}
+.p2-hero strong{display:block;font:600 13.5cqw/1 Cinzel,serif;letter-spacing:.05em}
+.pg .p2-intro{position:absolute;left:8cqw;top:51cqw;width:57cqw;font-size:2.95cqw}
+.p2-drum{right:3cqw;top:57cqw;width:31cqw;filter:drop-shadow(0 1.4cqw 1.2cqw #0004)}
+.p2-arc{position:absolute;left:-5cqw;top:87cqw;width:67cqw;bottom:0}
+.p2-arc::before{content:"";position:absolute;inset:-2.4cqw -2.4cqw -10cqw -2.4cqw;border:.4cqw solid var(--gold);border-radius:50% 50% 0 0/32cqw 32cqw 0 0}
+.p2-arc div{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0/30cqw 30cqw 0 0}
+.p2-arc img{inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 30%}
+.p2-arc figcaption{position:absolute;left:12cqw;bottom:7cqw;color:#fff;font:italic 600 2.4cqw/1.15 "Playfair Display",serif;text-shadow:0 .2cqw .8cqw #000c}
+.p2-arc figcaption b{display:block;font:italic 600 4.4cqw/1.1 "Playfair Display",serif}
+.pg .p2-side{position:absolute;right:4.5cqw;top:90cqw;width:32cqw;text-align:right;font-size:2.85cqw;line-height:1.42}
+
+/* p3 */
+.pg .p3-text{position:absolute;left:6.5cqw;top:5cqw;width:28.5cqw;font-size:3.05cqw;line-height:1.42}
+.p3 .seal{left:7cqw;top:86cqw;width:24cqw;color:#00000014}
+.p3-disc{position:absolute;left:-26cqw;top:103cqw;width:70cqw;aspect-ratio:1;border-radius:50%}
+.p3-panel{position:absolute;left:39.5cqw;top:0;right:0;bottom:0}
+.p3-face{left:36cqw;top:3.5cqw;width:62cqw;filter:drop-shadow(0 1.5cqw 2cqw #0007)}
+.pg .p3-quote{position:absolute;left:44cqw;bottom:13cqw;font:400 6cqw/1.55 "Playfair Display",serif;color:#efb796}
+
+/* p4 */
+.p4 .motif{left:-22cqw;top:-24cqw;width:56cqw;opacity:.32}
+.p4-h{position:absolute;left:7cqw;top:25cqw;transform:rotate(-10deg);transform-origin:left bottom;color:var(--wine);font:700 7.4cqw/1.02 "Playfair Display",serif;white-space:nowrap}
+.p4-h span{display:block;font-size:.8em;padding-left:15cqw}
+.p4-lid{left:39cqw;top:44cqw;width:55cqw;filter:drop-shadow(0 1.5cqw 1.6cqw #0005)}
+.p4-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p4-arc text{font:400 2.15px "EB Garamond",serif;fill:#2b1a19}
+.pg .p4-text{position:absolute;left:6cqw;top:69cqw;width:32cqw;font-size:2.7cqw;line-height:1.42}
+.p4-corner{left:-14cqw;top:122cqw;width:42cqw;filter:drop-shadow(0 1cqw 1.4cqw #0004)}
+.p4-box{position:absolute;right:4cqw;bottom:4.5cqw;width:55cqw;padding:3.6cqw 4cqw;box-shadow:0 .6cqw 1.6cqw #0003}
+.pg .p4-box p{color:#fff;font-size:2.95cqw;line-height:1.4;text-shadow:0 .15cqw .4cqw #0005}
+.p4-box .dc::first-letter{color:var(--wine);text-shadow:none}
+
+/* p5 */
+.p5-h{position:absolute;right:6cqw;top:6cqw;text-align:right;color:#3a1d1f;font:700 7cqw/1.05 "Playfair Display",serif}
+.p5-h span{display:block}
+.p5-h em{font:italic 600 1.35em/0 "Playfair Display",serif;color:var(--gold);margin-right:.08em;vertical-align:-.1em}
+.pg .p5-sub{position:absolute;left:30cqw;right:6cqw;top:25cqw;font-size:2.7cqw;color:#3a2a28}
+.p5-col{position:absolute;left:6.5cqw;top:37cqw;width:34cqw}
+.pg .p5-col p{font-size:2.45cqw;line-height:1.42;margin-bottom:2.2cqw}
+.p5-photo{position:absolute;right:0;top:35cqw;width:56cqw;bottom:0;overflow:hidden}
+.p5-photo img{inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.p5-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 30%)}
+.pg .p5-quote{position:absolute;right:5cqw;top:39cqw;z-index:2;text-align:right;color:#fff;font:italic 400 3.3cqw/1.25 "Playfair Display",serif;text-shadow:0 .2cqw .8cqw #000c}
+.p5-box{position:absolute;left:0;width:46cqw;top:115cqw;padding:3.4cqw 3cqw 3.4cqw 6cqw}
+.pg .p5-box p{color:#fff;font:italic 400 4.2cqw/1.25 "Playfair Display",serif;text-shadow:0 .2cqw .6cqw #0006}
+
+/* p6 */
+.p6-h{position:absolute;left:7cqw;top:5cqw}
+.p6-h b{display:block;font:700 13cqw/1 "Playfair Display",serif}
+.p6-h span{display:block;font:600 5.5cqw/1.1 "Playfair Display",serif;color:#fbf2e2;margin-top:.6cqw}
+.p6-cols{position:absolute;left:7cqw;top:30cqw;width:63cqw;display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
+.pg .p6-cols p,.pg .p6-care{font-size:2.35cqw;line-height:1.42;color:#f6ebde}
+.p6-cols .dc::first-letter{color:#fff;font-size:3.3em}
+.p6-drum{right:4cqw;top:30cqw;width:24cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0008)}
+.pg .p6-care{position:absolute;left:7cqw;right:6cqw;top:65cqw}
+.p6-sun{position:absolute;left:-12cqw;top:80cqw;width:104cqw;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 .3cqw #f6d27a55}
+.p6-man{left:8cqw;bottom:0;width:64cqw;filter:drop-shadow(0 0 1.5cqw #0005)}
+.p6-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p6-ring text{font:italic 600 3.3px "Playfair Display",serif;fill:#fff;paint-order:stroke;stroke:#00000040;stroke-width:.25px}
+
+/* p7 */
+.p7-strip{position:absolute;left:0;top:0;bottom:0;width:16cqw}
+.p7 img{object-fit:cover;box-shadow:0 .5cqw 1.4cqw #0003}
+.g1{left:20cqw;top:8cqw;width:34cqw;height:34cqw}
+.g2{left:20cqw;top:44cqw;width:34cqw;height:36cqw}
+.g3{left:20cqw;top:82cqw;width:34cqw;height:42cqw}
+.g4{left:56.5cqw;top:16cqw;width:38cqw;height:64cqw}
+.g5{left:56.5cqw;top:82cqw;width:38cqw;height:42cqw}
+
+/* p8 back */
+.back8 .motif{left:38cqw;top:-8cqw;width:112cqw;opacity:.42}
+.b8-id{position:absolute;left:8cqw;top:12cqw;width:42cqw;text-align:center;color:var(--cream)}
+.b8-id .seal{position:relative;display:block;width:15cqw;margin:0 auto 2.6cqw}
+.b8-id b{display:block;font:500 4.4cqw/1 Cinzel,serif;letter-spacing:.2em;padding-left:.2em}
+.b8-id ul{list-style:none;padding:0;margin:5cqw 0 0}
+.b8-id a{color:#f6ebde;text-decoration:none;font-size:2.9cqw;line-height:1.55}
+.b8-id a:hover{text-decoration:underline}
+.b8-qr{position:relative!important;display:block!important;width:12cqw;margin:5cqw auto 0;border-radius:.6cqw}
+.b8-wave{position:absolute;left:0;bottom:0;width:100%;height:62cqw}
+
+@media (prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
+@media (max-width:640px){header{padding:8px 12px}header h1{font-size:15px}nav{margin-left:0;width:100%}.hint{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-red.webp" alt="Logo Luy Lâu">
+  <h1>Catalog sản phẩm Gốm Luy Lâu</h1>
+  <nav id="cats" aria-label="Chọn catalog"></nav>
+</header>
+<main id="main">
+  <div class="view" id="view"><div class="book" id="book"></div></div>
+</main>
+<p class="hint">Bấm vào mép trang, vuốt hoặc dùng phím mũi tên để lật trang</p>
+<div class="bar">
+  <button id="prev" aria-label="Trang trước">‹ Trang trước</button>
+  <span id="where" aria-live="polite">Bìa trước</span>
+  <button id="next" aria-label="Trang sau">Trang sau ›</button>
+  <button id="zoomBtn">Phóng to để đọc</button>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Trang phóng to">
+  <button class="x" id="zoomClose">Đóng</button>
+  <div class="wrap" id="zoomWrap"></div>
+</div>
+
+<!-- ================= CATALOG: TRỐNG ĐỒNG GỐM LUY LÂU ================= -->
+<template id="tpl-trong-dong">
+
+<!-- Trang 1: bìa trước -->
+<section class="pg maroon cover">
+  <div class="motif"></div>
+  <div class="cv-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="cv-title"><span class="goldtext">TRỐNG ĐỒNG</span></h2>
+  <p class="cv-sub"><i></i>GỐM LUY LÂU<i></i></p>
+  <p class="cv-tag">Dấu ấn di sản trong Nghệ thuật gốm Việt</p>
+  <svg class="wave" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 26 C30 22 55 6 100 4 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 26 C30 22 55 6 100 4" fill="none" stroke="url(#gw)" stroke-width=".9"/>
+    <path d="M0 40 C35 38 60 37 100 34 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 40 C35 38 60 37 100 34" fill="none" stroke="url(#gw)" stroke-width=".6"/>
+  </svg>
+  <img class="cv-drum" src="img/drum-cover.webp" alt="Trống Đồng Gốm Luy Lâu trên đế gỗ bọc nhung đỏ">
+</section>
+
+<!-- Trang 2: từ vùng đất cổ Luy Lâu -->
+<section class="pg paper p2">
+  <figure class="p2-hero"><img src="img/temple.webp" alt="Cổng đền cổ giữa hàng cây"><figcaption><span>từ vùng đất cổ</span><strong>LUY LÂU</strong></figcaption></figure>
+  <p class="p2-intro">Gắn với vùng Dâu, Thuận Thành, Bắc Ninh, gốm Luy Lâu lưu giữ dấu ấn văn hóa của miền Kinh Bắc. Chất gốm mộc mạc cùng sắc men xanh ôliu đặc trưng tạo nên vẻ đẹp trầm ấm, gợi sự gần gũi với đất và nghề thủ công truyền thống.</p>
+  <img class="p2-drum" src="img/drum-front-3.webp" alt="Trống đồng gốm Luy Lâu">
+  <figure class="p2-arc"><div><img src="img/artisan-portrait.webp" alt="Nghệ nhân Nguyễn Đăng Vông bên tác phẩm"></div><figcaption>Nghệ nhân<b>Nguyễn Đăng Vông</b></figcaption></figure>
+  <p class="p2-side">Qua nhiều thăng trầm, dòng gốm quê hương được nghệ nhân <b>Nguyễn Đăng Vông</b> dành tâm huyết nghiên cứu, phục dựng và phát triển. Hành trình ấy tiếp nối những giá trị xưa bằng tư duy tạo hình phù hợp với đời sống hôm nay.</p>
+</section>
+
+<!-- Trang 3: Tiếp nối nghề xưa -->
+<section class="pg paper p3">
+  <p class="p3-text just dc">Trong mạch nguồn đó, Trống đồng gốm Luy Lâu kết nối cảm hứng từ di sản trống đồng Việt Nam với nghệ thuật gốm. Sản phẩm gửi gắm niềm tự hào về cội nguồn và sự trân trọng đối với những người bền bỉ gìn giữ nghề, để văn hóa truyền thống tiếp tục hiện diện trong không gian sống đương đại.</p>
+  <span class="seal"></span>
+  <div class="p3-disc gold-marble"></div>
+  <div class="p3-panel maroon"></div>
+  <img class="p3-face" src="img/drum-face.webp" alt="Mặt trống với ngôi sao giữa và bốn tượng cóc">
+  <p class="p3-quote">Tiếp nối nghề xưa<br>Gìn giữ hồn đất</p>
+</section>
+
+<!-- Trang 4: Bản sắc gốm Luy Lâu trên dáng trống -->
+<section class="pg paper p4">
+  <div class="motif"></div>
+  <h2 class="p4-h">Bản sắc gốm Luy Lâu<span>trên dáng trống</span></h2>
+  <img class="p4-lid" src="img/drum-lid.webp" alt="Mặt trống gốm nhìn chéo từ trên">
+  <svg class="p4-arc" viewBox="0 0 100 141.42" aria-label="Trống đồng gốm Luy Lâu thể hiện sự gặp gỡ giữa hình tượng trống đồng Việt Nam và bản sắc của dòng gốm vùng Kinh Bắc. Chất gốm mộc mạc mang đến cảm giác gần gũi, trong khi dáng trống gợi vẻ trang trọng cho không gian trưng bày.">
+    <path id="a1" d="M26.5 63 A39.5 28.5 0 0 1 105.5 63" fill="none"/>
+    <path id="a2" d="M29.5 63 A36.5 25.5 0 0 1 102.5 63" fill="none"/>
+    <path id="a3" d="M32.5 63 A33.5 22.5 0 0 1 99.5 63" fill="none"/>
+    <text><textPath href="#a1" startOffset="45%" text-anchor="middle">Trống đồng gốm Luy Lâu thể hiện sự gặp gỡ giữa hình tượng trống đồng Việt Nam</textPath></text>
+    <text><textPath href="#a2" startOffset="45%" text-anchor="middle">và bản sắc của dòng gốm vùng Kinh Bắc. Chất gốm mộc mạc mang đến cảm giác gần gũi,</textPath></text>
+    <text><textPath href="#a3" startOffset="45%" text-anchor="middle">trong khi dáng trống gợi vẻ trang trọng cho không gian trưng bày.</textPath></text>
+  </svg>
+  <p class="p4-text just dc">Gốm Luy Lâu được biết đến với sắc men xanh ôliu trầm ấm. Khi hiện diện trên dáng trống, màu men và bề mặt gốm tạo nên cách cảm nhận riêng: vừa gợi nét xưa, vừa phù hợp với không gian sống đương đại. Người thưởng thức có thể ngắm sản phẩm từ nhiều góc để cảm nhận sự hòa hợp giữa hình khối và chất liệu.</p>
+  <img class="p4-corner" src="img/drum-front-2.webp" alt="">
+  <div class="p4-box gold-marble"><p class="just dc">Qua sản phẩm, câu chuyện về gốm Luy Lâu được tiếp nối trong đời sống hôm nay. Đó là sự trân trọng nghề gốm quê hương và mong muốn đưa vẻ đẹp thủ công Việt đến gần hơn với người yêu nghệ thuật.</p></div>
+</section>
+
+<!-- Trang 5: Dáng gốm sắc men & dấu ấn chế tác -->
+<section class="pg paper p5">
+  <h2 class="p5-h"><span>Dáng gốm sắc men</span><span><em>&amp;</em>dấu ấn chế tác</span></h2>
+  <p class="p5-sub">Vẻ đẹp của Trống đồng gốm Luy Lâu được cảm nhận qua sự hòa hợp giữa hình dáng, bề mặt men và đường nét trang trí.</p>
+  <div class="p5-col">
+    <p class="just dc">Dáng gốm chuyển tải hình tượng trống đồng bằng chất liệu quen thuộc của nghề thủ công Việt, gợi cảm giác trang trọng mà gần gũi.</p>
+    <p class="just dc">Sắc men góp phần thể hiện tinh thần gốm Luy Lâu: mang vẻ cổ điển của chất liệu, đồng thời hòa hợp với cách tạo hình đương đại.</p>
+    <p class="just dc">Hoa văn dẫn ánh nhìn từ tổng thể đến từng chi tiết, giúp người thưởng thức khám phá câu chuyện văn hóa phía sau sản phẩm.</p>
+    <p class="just">Sự kết hợp ấy tạo nên sức hấp dẫn để mỗi lần ngắm nhìn, người yêu gốm có thể tìm thấy một điểm thú vị trong hình khối, màu sắc hay nhịp điệu trang trí.</p>
+  </div>
+  <div class="p5-photo"><img src="img/drum-showcase-portrait.webp" alt="Trống đồng gốm Luy Lâu trong tủ kính dưới nắng chiều"></div>
+  <p class="p5-quote">Vẻ đẹp để ngắm nhìn,<br>câu chuyện để khám phá</p>
+  <div class="p5-box gold-marble"><p>Từ hình tượng trống đồng<br>đến câu chuyện<br>trên dáng gốm ...</p></div>
+</section>
+
+<!-- Trang 6: Món quà mang câu chuyện văn hóa Việt -->
+<section class="pg maroon p6">
+  <h2 class="p6-h"><b class="goldtext">Món quà</b><span>mang câu chuyện văn hóa Việt</span></h2>
+  <div class="p6-cols">
+    <p class="just dc">Trống đồng gốm Luy Lâu là một lựa chọn dành cho không gian trưng bày và những dịp trao tặng ý nghĩa. Đặt trong phòng khách, phòng làm việc hoặc trên kệ nghệ thuật, sản phẩm gợi mở câu chuyện về di sản và nghề gốm Việt Nam.</p>
+    <p class="just">Dành tặng đối tác, khách quý hay người yêu nghệ thuật, món quà gửi gắm sự trân trọng cùng niềm tự hào về văn hóa dân tộc. Câu chuyện về nguồn cảm hứng, hoa văn và vùng đất Luy Lâu giúp người nhận hiểu thêm giá trị tinh thần đi cùng sản phẩm.</p>
+  </div>
+  <img class="p6-drum" src="img/drum-cover.webp" alt="Trống đồng gốm trên đế gỗ">
+  <p class="p6-care">Để giữ gìn vẻ đẹp của gốm, nên đặt sản phẩm trên bề mặt vững chắc, lau bụi bằng khăn mềm, tránh va đập và chất tẩy rửa mạnh.</p>
+  <div class="p6-sun gold-marble"></div>
+  <img class="p6-man" src="img/artisan-bw.webp" alt="Nghệ nhân đang khắc hoa văn trên trống gốm mộc">
+  <svg class="p6-ring" viewBox="0 0 100 141.42" aria-label="Trao một món quà, gửi một câu chuyện văn hóa Việt">
+    <path id="r6" d="M-6.3 105.25 A53.5 53.5 0 0 1 92.7 141.3" fill="none"/>
+    <text><textPath href="#r6" startOffset="31">Trao một món quà,</textPath></text>
+    <text><textPath href="#r6" startOffset="88">gửi một câu chuyện văn hóa Việt</textPath></text>
+  </svg>
+</section>
+
+<!-- Trang 7: bộ ảnh -->
+<section class="pg white-marble p7">
+  <div class="p7-strip maroon"></div>
+  <img class="g1" src="img/g-front-base.webp" alt="Trống đồng gốm trên đế, nhìn chính diện">
+  <img class="g2" src="img/g-top.webp" alt="Mặt trống nhìn từ trên xuống">
+  <img class="g3" src="img/g-front-2.webp" alt="Thân trống với quai và dải hoa văn">
+  <img class="g4" src="img/g-detail.webp" alt="Cận cảnh lớp men và dấu triện Luy Lâu">
+  <img class="g5" src="img/drum-showcase.webp" alt="Trống trong tủ kính bên cây xanh">
+</section>
+
+<!-- Trang 8: bìa sau -->
+<section class="pg maroon back8">
+  <div class="motif"></div>
+  <div class="b8-id">
+    <span class="seal"></span>
+    <b>LUY LÂU</b>
+    <ul>
+      <li><a href="https://gomluylau.net" target="_blank" rel="noopener">gomluylau.net</a></li>
+      <li><a href="https://gomluylau.com" target="_blank" rel="noopener">gomluylau.com</a></li>
+      <li><a href="https://gomluylau.vn" target="_blank" rel="noopener">gomluylau.vn</a></li>
+    </ul>
+    <img class="b8-qr" src="img/qr.png" alt="Mã QR truy xuất sản phẩm">
+  </div>
+  <svg class="b8-wave" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 16 C25 14 45 26 62 30 C78 34 90 33 100 30 V44 C80 46 60 44 40 42 C25 41 10 42 0 43Z" fill="#efebe4"/>
+    <path d="M0 16 C25 14 45 26 62 30 C78 34 90 33 100 30" fill="none" stroke="url(#gb)" stroke-width=".9"/>
+    <path d="M0 43 C10 42 25 41 40 42 C60 44 80 46 100 44" fill="none" stroke="url(#gb)" stroke-width=".9"/>
+  </svg>
+</section>
+
+</template>
+
+<script>
+{
+const CATALOGS=[
+  {id:'trong-dong',name:'Trống Đồng Gốm Luy Lâu',tpl:'tpl-trong-dong'}
+  // Thêm sản phẩm mới: {id:'binh-tra',name:'Bình Trà Luy Lâu',tpl:'tpl-binh-tra'}
+];
+const $=id=>document.getElementById(id);
+const book=$('book'),view=$('view'),main=$('main');
+let pages=[],leaves=[],k=0,cur=1,single=false,W=0,busy=0;
+
+function build(cat){
+  const frag=$(cat.tpl).content.cloneNode(true);
+  pages=[...frag.querySelectorAll('section.pg')];
+  if(pages.length%2)pages.push(Object.assign(document.createElement('section'),{className:'pg paper'}));
+  book.innerHTML='';leaves=[];
+  for(let i=0;i<pages.length;i+=2){
+    const leaf=document.createElement('div');leaf.className='leaf';
+    const f=document.createElement('div');f.className='face front'+(i===0?' first':'');f.append(pages[i]);
+    const b=document.createElement('div');b.className='face back'+(i+2===pages.length?' last':'');b.append(pages[i+1]);
+    leaf.append(f,b);book.append(leaf);leaves.push(leaf);
+  }
+  k=0;cur=1;
+  document.title='Catalog '+cat.name;
+  $('cats').innerHTML=CATALOGS.map(c=>`<a href="#${c.id}"${c.id===cat.id?' aria-current="page"':''}>${c.name}</a>`).join('');
+  layout();render(true);
+}
+
+function layout(){
+  const r=main.getBoundingClientRect();
+  const aw=r.width-24,ah=r.height-12;
+  single=innerWidth<760||aw/ah<1.05;
+  W=Math.floor(single?Math.min(aw,ah/1.4142):Math.min(aw/2,ah/1.4142));
+  W=Math.max(W,200);
+  book.style.setProperty('--w',W+'px');
+  view.classList.toggle('single',single);
+  view.style.width=(single?W:W*2)+'px';
+  view.style.height=Math.round(W*1.4142)+'px';
+  if(single)k=Math.floor(cur/2);else cur=Math.max(1,k*2);
+}
+
+function render(instant){
+  const n=leaves.length;
+  leaves.forEach((l,i)=>{
+    const f=i<k;
+    if(instant)l.style.transition='none';
+    l.classList.toggle('flipped',f);
+    if(!l.dataset.moving)l.style.zIndex=f?i+1:n*2-i;
+  });
+  let x;
+  if(single)x=cur%2===0?0:-W;
+  else x=k===0?-W/2:(k===n?W/2:0);
+  if(instant)book.style.transition='none';
+  book.style.transform=`translateX(${x}px)`;
+  if(instant){book.offsetWidth;book.style.transition='';leaves.forEach(l=>l.style.transition='')}
+  const N=pages.length;
+  $('where').textContent=single?(cur===1?'Bìa trước':cur===N?'Bìa sau':`Trang ${cur} / ${N}`)
+    :(k===0?'Bìa trước':k===n?'Bìa sau':`Trang ${k*2}–${k*2+1} / ${N}`);
+  $('prev').disabled=single?cur<=1:k<=0;
+  $('next').disabled=single?cur>=N:k>=n;
+}
+
+function setLeaf(nk){
+  const n=leaves.length;nk=Math.max(0,Math.min(n,nk));
+  if(nk===k)return false;
+  const i=nk>k?k:nk; // leaf that moves
+  const l=leaves[i];l.dataset.moving=1;l.style.zIndex=n*3;
+  clearTimeout(l._t);l._t=setTimeout(()=>{delete l.dataset.moving;render()},950);
+  k=nk;return true;
+}
+function go(d){
+  if(single){
+    const N=pages.length,nc=Math.max(1,Math.min(N,cur+d));
+    if(nc===cur)return;cur=nc;setLeaf(Math.floor(cur/2));render();
+  }else{setLeaf(k+d)&&render()}
+}
+$('prev').onclick=()=>go(-1);
+$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{
+  if($('zoom').classList.contains('open')){if(e.key==='Escape')closeZoom();return}
+  if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+});
+let sx=null,sy=0;
+view.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+view.addEventListener('pointerup',e=>{
+  if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(e.target.closest('a'))return;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return}
+  if(Math.abs(dx)<8&&Math.abs(dy)<8){
+    const r=view.getBoundingClientRect(),mid=r.left+r.width/2;
+    go(e.clientX>mid?1:-1);
+  }
+});
+
+function visiblePages(){
+  if(single)return[pages[cur-1]];
+  const n=leaves.length;
+  if(k===0)return[pages[0]];if(k===n)return[pages[pages.length-1]];
+  return[pages[k*2-1],pages[k*2]];
+}
+function openZoom(){
+  const w=$('zoomWrap');w.innerHTML='';
+  visiblePages().forEach(p=>{const box=document.createElement('div');box.className='pgbox';box.append(p.cloneNode(true));w.append(box)});
+  $('zoom').classList.add('open');$('zoom').scrollTop=0;$('zoomClose').focus();
+}
+function closeZoom(){$('zoom').classList.remove('open');$('zoomBtn').focus()}
+$('zoomBtn').onclick=openZoom;$('zoomClose').onclick=closeZoom;
+
+function route(){
+  const id=location.hash.slice(1);
+  build(CATALOGS.find(c=>c.id===id)||CATALOGS[0]);
+}
+addEventListener('hashchange',route);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();render(true)},120)});
+route();
+}
+</script>
+</body>
+</html>
