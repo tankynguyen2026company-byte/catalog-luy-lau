@@ -645,7 +645,7 @@ function go(d){
 $('prev').onclick=()=>go(-1);
 $('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{
-  if($('zoom').classList.contains('open')){if(e.key==='Escape')closeZoom();return}
+  if($('zoom').classList.contains('open')){if(PDFMODE&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){cur=Math.max(1,Math.min(pages.length,cur+(e.key==='ArrowRight'?1:-1)));k=Math.floor(cur/2);render(true);openZoom();return}if(e.key==='Escape')closeZoom();return}
   if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
 });
 let sx=null,sy=0;
