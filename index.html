@@ -284,6 +284,38 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .r9 .g3{object-position:50% 50%}
 .r9 .g5{object-position:0% 50%}
 
+/* ================= TRỐNG ĐỒNG CỔ LOA ================= */
+.c1 .cv-title{font-size:10.4cqw}
+.c1 .cv-sub{font-size:6.2cqw;letter-spacing:.14em}
+.c1-drum{left:16cqw;width:68cqw;bottom:8cqw;filter:drop-shadow(0 2.2cqw 2cqw #0008)}
+.c2-drum{right:4cqw;top:59cqw;width:29cqw;filter:drop-shadow(0 1.4cqw 1.2cqw #0004)}
+.pg.c3 .p3-text{top:21cqw;font-size:2.75cqw;line-height:1.42}
+.c3 .p3-disc{top:112cqw}
+.c3-photo{position:absolute;left:44cqw;right:5cqw;top:7cqw;aspect-ratio:3/2;overflow:hidden;box-shadow:0 0 0 .4cqw var(--gold),0 1.4cqw 2.4cqw #0009}
+.c3-photo img{inset:0;width:100%;height:100%;object-fit:cover}
+.pg .c3-quote{position:absolute;left:44cqw;right:4cqw;top:46cqw;font:400 4.6cqw/1.4 "Playfair Display",serif;color:#efb796}
+.c3-quote b{display:block;font:italic 600 3.2cqw/1.3 "Playfair Display",serif;color:#f6e7c8;margin-top:1.6cqw}
+.c3-drum{left:51cqw;width:41cqw;bottom:7cqw;filter:drop-shadow(0 1.4cqw 1.6cqw #000a)}
+.c4 .k4-arch img{object-position:50% 58%}
+.c4-drum{left:4cqw;bottom:5cqw;width:30cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0004)}
+.c4 .k4-text{top:35cqw}
+.pg.c4 .c4-more{top:76cqw}
+.c5 .k5-photo{height:84cqw}
+.c5 .k5-box{top:116cqw}
+.c5 .k5-photo img{object-position:40% 50%}
+.c6 .k6-photo img{object-position:40% 50%}
+.c7 .k7-grid{top:47cqw}
+.c7 .k7-card{min-height:30cqw}
+.c7 .k7-card b{font-size:4.8cqw;line-height:1.15;white-space:nowrap}
+.c7 .k7-card i{margin:.8cqw 0 1.6cqw}
+.c8-drum{right:5cqw;top:29cqw;width:23cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0008)}
+.c8 .k8-photo img{object-position:50% 70%}
+.c9 .g1{object-position:50% 50%}
+.c9 .g2{object-position:50% 42%}
+.c9 .g3{object-position:50% 55%}
+.c9 .g4{object-position:45% 60%}
+.c9 .g5{object-position:40% 50%}
+
 .pdf-only{display:none}.pdfmode .pdf-only{display:inline}.pdfmode .web-only{display:none}
 .pdfmode .kvid .play{font-size:3.4cqw}
 .pdfmode .zoom{padding:0;background:#000}.pdfmode .zoom .x{display:none}
@@ -720,12 +752,156 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 
 </template>
 
+<!-- ================= CATALOG: TRỐNG ĐỒNG CỔ LOA ================= -->
+<template id="tpl-trong-dong-co-loa">
+
+<!-- Trang 1: bìa trước -->
+<section class="pg maroon cover c1">
+  <div class="motif"></div>
+  <div class="cv-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="cv-title"><span class="goldtext">TRỐNG ĐỒNG</span></h2>
+  <p class="cv-sub"><i></i>CỔ LOA<i></i></p>
+  <p class="cv-tag">Hồn Đông Sơn · Gốm cổ Luy Lâu</p>
+  <svg class="wave" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gwc" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 26 C30 22 55 6 100 4 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 26 C30 22 55 6 100 4" fill="none" stroke="url(#gwc)" stroke-width=".9"/>
+    <path d="M0 40 C35 38 60 37 100 34 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 40 C35 38 60 37 100 34" fill="none" stroke="url(#gwc)" stroke-width=".6"/>
+  </svg>
+  <img class="c1-drum" src="img/cl-drum.webp" alt="Trống Đồng Cổ Loa gốm cổ Luy Lâu, men hỏa biến nâu hổ phách, mặt trống có ngôi sao và các vành hoa văn">
+</section>
+
+<!-- Trang 2: vùng đất cổ Luy Lâu -->
+<section class="pg paper p2 c2">
+  <figure class="p2-hero"><img src="img/temple.webp" alt="Cổng đền cổ giữa hàng cây"><figcaption><span>Từ vùng đất cổ</span><strong>LUY LÂU</strong></figcaption></figure>
+  <p class="p2-intro">Gốm Luy Lâu gắn với vùng Dâu, Thuận Thành, Bắc Ninh. Chỉ trong vài cây số vuông nơi đây có chùa Tổ, Đình Tổ, nơi thờ Nam Giao học tổ Sĩ Nhiếp, Thủy tổ Kinh Dương Vương và Phật tổ Man Nương. Dòng gốm có lịch sử khoảng 2.300 năm, từng thất truyền khoảng 300 năm.</p>
+  <img class="c2-drum" src="img/cl-drum.webp" alt="Trống Đồng Cổ Loa">
+  <figure class="p2-arc"><div><img src="img/artisan-portrait.webp" alt="Nghệ nhân Nguyễn Đăng Vông bên tác phẩm"></div><figcaption>Nghệ nhân quốc gia<b>Nguyễn Đăng Vông</b></figcaption></figure>
+  <p class="p2-side">Qua nhiều thăng trầm, dòng gốm cổ được Nghệ nhân quốc gia <b>Nguyễn Đăng Vông</b> dành tâm huyết nghiên cứu, phục dựng và đưa trở lại đời sống. Trống Đồng Cổ Loa là một tác phẩm trong hành trình ấy.</p>
+</section>
+
+<!-- Trang 3: biểu tượng nguồn cội -->
+<section class="pg paper p3 c3">
+  <h2 class="kh narrow">Biểu tượng<br>nguồn cội</h2>
+  <p class="p3-text dc">Cổ Loa vốn là kinh đô của nước Âu Lạc thời An Dương Vương. Trống đồng Cổ Loa cùng nhóm trống Ngọc Lũ, Hoàng Hạ, Sông Đà là những trống có hình dáng, hoa văn đẹp nhất và cổ nhất ở Việt Nam. Trống được phát hiện năm 1982 ở Cổ Loa, và ngày 25/12/2015 được công nhận là bảo vật quốc gia.</p>
+  <span class="seal"></span>
+  <div class="p3-disc gold-marble"></div>
+  <div class="p3-panel maroon"></div>
+  <figure class="c3-photo"><img src="img/cl-face.webp" alt="Cận cảnh mặt trống với các vành hoa văn đắp nổi và lớp men hỏa biến"></figure>
+  <p class="c3-quote">Có những biểu tượng<br>khiến người ta nhớ<br>mình đến từ đâu<b>Văn minh Đông Sơn trong dáng trống</b></p>
+  <img class="c3-drum" src="img/cl-drum.webp" alt="">
+</section>
+
+<!-- Trang 4: tạo hình -->
+<section class="pg paper p4 k4 c4">
+  <div class="motif"></div>
+  <h2 class="kh">Tạo hình thủ công<span>Mặt trống, ngôi sao và các vành hoa văn</span></h2>
+  <figure class="k4-arch"><div><img src="img/cl-case.webp" alt="Trống Đồng Cổ Loa trong hộp mica trên đế gỗ"></div></figure>
+  <p class="k4-text dc">Tác phẩm mô phỏng trống đồng Đông Sơn. Tâm mặt trống là ngôi sao nhiều cánh, bao quanh là các vành hoa văn đồng tâm như chim Lạc, hình người hóa trang lông chim và hươu.</p>
+  <p class="k4-text c4-more">Thân trống hơi thắt, hai quai cong đối xứng, chân đế loe nhẹ tạo nên thế đứng cân bằng.</p>
+  <img class="c4-drum" src="img/cl-drum.webp" alt="">
+  <div class="p4-box gold-marble"><p class="just dc">Từng chi tiết được đắp thủ công bằng tay nghệ nhân, giữ nhịp điệu hoa văn đặc trưng của trống đồng nguyên bản và độ sống của đường gốm.</p></div>
+</section>
+
+<!-- Trang 5: men cổ -->
+<section class="pg paper k5 c5">
+  <h2 class="kh">Men cổ hỏa biến<span>Mỗi tác phẩm mang một thần thái riêng</span></h2>
+  <div class="k5-col">
+    <p class="just dc">Lớp men hỏa biến hình thành trong quá trình nung bằng lửa lò, cho sắc men trầm ấm, đậm nhạt chuyển sắc tự nhiên, gợi vẻ cổ kính của đồng cổ.</p>
+    <p class="just dc">Trên nền men nâu đất pha sắc hổ phách, xanh ô-liu và những mảng chuyển trầm, mỗi bề mặt bắt sáng theo một cách khác nhau.</p>
+    <p class="just dc">Màu men phụ thuộc vào lửa nên khó lặp lại giống hệt ở mẻ nung khác. Không có hai chiếc trống hoàn toàn giống nhau.</p>
+  </div>
+  <div class="k5-photo"><img src="img/cl-side.webp" alt="Cận cảnh thân trống, quai trống và lớp men nâu hổ phách"></div>
+  <div class="k5-box gold-marble"><p>Đất, men và lửa<br>làm nên một tác phẩm độc bản</p></div>
+</section>
+
+<!-- Trang 6: người phục dựng -->
+<section class="pg maroon k6 c6">
+  <h2 class="kh"><small>Người phục dựng gốm cổ Luy Lâu</small><b class="goldtext">Nguyễn Đăng Vông</b></h2>
+  <div class="k6-cols">
+    <p class="just dc">Nghệ nhân quốc gia Nguyễn Đăng Vông dành nhiều năm nghiên cứu, tạo tác và hồi sinh gốm Luy Lâu. Sau quãng thất truyền khoảng 300 năm, ông phục dựng dòng gốm từ chất đất, kỹ thuật tạo hình đến bài men cổ đặc trưng.</p>
+    <p class="just">Ông được ghi nhận qua nhiều giải thưởng, triển lãm và chương trình làng nghề. Với Trống Đồng Cổ Loa, biểu tượng Đông Sơn và nghệ thuật gốm Luy Lâu cùng hiện diện trong một tác phẩm.</p>
+  </div>
+  <div class="k6-glow"></div>
+  <div class="k6-photo"><img src="img/cl-artisan.webp" alt="Nghệ nhân Nguyễn Đăng Vông bên Trống Đồng Cổ Loa tại một lễ hội làng nghề"></div>
+  <svg class="k6-ring" viewBox="0 0 100 141.42" aria-label="Gìn giữ hồn Đông Sơn, tiếp nối mạch gốm Luy Lâu">
+    <path id="rc6" d="M10 100 A40 40 0 0 1 90 100" fill="none"/>
+    <text><textPath href="#rc6" startOffset="50%" text-anchor="middle">Gìn giữ hồn Đông Sơn · tiếp nối mạch gốm Luy Lâu</textPath></text>
+  </svg>
+</section>
+
+<!-- Trang 7: không gian trưng bày -->
+<section class="pg paper k7 c7">
+  <div class="motif"></div>
+  <h2 class="kh">Không gian trưng bày<span>Một điểm tựa văn hóa trong không gian sống</span></h2>
+  <p class="k7-intro just">Đặt trong tủ trưng bày, thư phòng hay phòng trà, Trống Đồng Cổ Loa trở thành điểm nhấn gợi mở về lịch sử, mỹ thuật và tinh thần Việt.</p>
+  <div class="k7-grid">
+    <div class="k7-card"><b>Phòng khách</b><i>Điểm nhấn trang trọng</i><p>Đặt ở sảnh hay phòng khách, dáng trống quen thuộc hiện diện trang trọng trong không gian hôm nay.</p></div>
+    <div class="k7-card"><b>Thư phòng</b><i>Chiều sâu văn hóa</i><p>Biểu tượng gắn với văn minh lúa nước, với ký ức cộng đồng và cội nguồn người Việt.</p></div>
+    <div class="k7-card"><b>Phòng trà</b><i>Sắc men trầm ấm</i><p>Men nâu đất pha hổ phách hợp với gỗ, trà và ánh sáng dịu của phòng trà.</p></div>
+    <div class="k7-card"><b>Sưu tầm</b><i>Tác phẩm độc bản</i><p>Hoàn thiện thủ công trên nền gốm cổ Luy Lâu, mỗi chiếc trống một sắc men.</p></div>
+  </div>
+  <p class="k7-foot">Sự gặp gỡ giữa hai lớp di sản Việt:<br>biểu tượng Đông Sơn và nghệ thuật gốm Luy Lâu</p>
+</section>
+
+<!-- Trang 8: món quà -->
+<section class="pg maroon p6 k8 c8">
+  <h2 class="kh"><b class="goldtext">Món quà ý nghĩa</b><span>Cho đối tác, khách quốc tế và người yêu văn hóa Việt</span></h2>
+  <div class="p6-cols">
+    <p class="just dc">Trống Đồng Cổ Loa là món quà tặng đối tác, khách quốc tế hay người yêu di sản. Tác phẩm có giấy chứng nhận ghi tên tác giả phục dựng, Nghệ nhân quốc gia Nguyễn Đăng Vông.</p>
+    <p class="just">Để giữ vẻ đẹp của men, dùng khăn mềm lau bụi, tránh va đập mạnh và không dùng chất tẩy rửa hóa học mạnh trên bề mặt men.</p>
+  </div>
+  <img class="c8-drum" src="img/cl-drum.webp" alt="">
+  <dl class="k8-spec">
+    <div><dt>Chất liệu</dt><dd>Đất sét Luy Lâu, men loang nâu vàng</dd></div>
+    <div><dt>Kích thước</dt><dd>R15, R17, R22, R30, R34 cm</dd></div>
+    <div><dt>Phụ kiện</dt><dd>Đế tre, hộp hoặc tủ kính kèm đế, tùy cỡ</dd></div>
+    <div><dt>Xuất xứ</dt><dd>Thuận Thành, Bắc Ninh</dd></div>
+  </dl>
+  <div class="k8-photo"><img src="img/cl-gift.webp" alt="Trống Đồng Cổ Loa trên đế gỗ, bên hộp quà đỏ và giấy chứng nhận"></div>
+</section>
+
+<!-- Trang 9: bộ ảnh -->
+<section class="pg white-marble p7 c9">
+  <div class="p7-strip maroon"></div>
+  <img class="g1" src="img/cl-real.webp" alt="Trống Đồng Cổ Loa trên nền nhung đỏ">
+  <img class="g2" src="img/cl-plaque.webp" alt="Trống Đồng Cổ Loa trên đế có biển tên">
+  <img class="g3" src="img/cl-case.webp" alt="Trống Đồng Cổ Loa trong hộp mica">
+  <img class="g4" src="img/cl-tea.webp" alt="Ngắm Trống Đồng Cổ Loa bên bàn trà tại lễ hội làng nghề">
+  <img class="g5" src="img/cl-cabinet.webp" alt="Trống Đồng Cổ Loa trong tủ kính, bên giấy chứng nhận">
+</section>
+
+<!-- Trang 10: video và bìa sau -->
+<section class="pg maroon k10">
+  <div class="motif"></div>
+  <div class="k10-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="k10-h"><span class="goldtext">Câu chuyện Trống Đồng Cổ Loa</span></h2>
+  <p class="k10-sub">Hồn Đông Sơn trên men cổ Luy Lâu</p>
+  <div class="kvid" style="background-image:url(img/cl-real.webp)" data-yt="Ynjcs1eaw0o"><a class="play" href="https://www.youtube.com/watch?v=Ynjcs1eaw0o" target="_blank" rel="noopener">Xem video trên YouTube</a></div>
+  <p class="k10-hint"><span class="web-only">Video tự chạy khi mở tới trang này, đang tắt tiếng. Bấm biểu tượng loa trong video để nghe.</span><span class="pdf-only">Bấm vào ảnh để xem video trên YouTube.</span></p>
+  <ul class="k10-links">
+    <li class="web"><a href="https://gomluylau.com/" target="_blank" rel="noopener">gomluylau.com</a></li>
+    <li>Hotline <a href="tel:0826083333">082.608.3333</a></li>
+    <li>Showroom V6-B03 Văn Phú, KĐT Văn Phú, Phường Kiến Hưng, TP Hà Nội</li>
+  </ul>
+  <div class="k10-qr"><img src="img/qr-gomluylau.png" alt="Mã QR mở gomluylau.com">Quét để vào gomluylau.com</div>
+  <svg class="k10-wave" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gbc" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11 V24 H0Z" fill="#efebe4"/>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11" fill="none" stroke="url(#gbc)" stroke-width=".8"/>
+  </svg>
+</section>
+
+</template>
+
 <script>
 {
 const CATALOGS=[
   {id:'trong-dong',name:'Trống Đồng Gốm Luy Lâu',tpl:'tpl-trong-dong'},
   {id:'kim-duong',name:'Kim Dương Tụ Lộc',tpl:'tpl-kim-duong'},
-  {id:'rong-ly',name:'Rồng Gốm Thời Lý',tpl:'tpl-rong-ly'}
+  {id:'rong-ly',name:'Rồng Gốm Thời Lý',tpl:'tpl-rong-ly'},
+  {id:'trong-dong-co-loa',name:'Trống Đồng Cổ Loa',tpl:'tpl-trong-dong-co-loa'}
   // Thêm sản phẩm mới: {id:'binh-tra',name:'Bình Trà Luy Lâu',tpl:'tpl-binh-tra'}
 ];
 const $=id=>document.getElementById(id);
