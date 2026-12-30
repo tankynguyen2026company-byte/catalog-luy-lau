@@ -252,6 +252,34 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .k10-qr img{position:relative!important;display:block!important;width:100%;border-radius:.8cqw;margin-bottom:1cqw}
 .k10-wave{position:absolute;left:0;bottom:0;width:100%;height:24cqw}
 
+/* ================= RỒNG GỐM THỜI LÝ ================= */
+.r1 .cv-title{font-size:11.6cqw}
+.r1 .cv-sub{font-size:6.2cqw;letter-spacing:.14em}
+.r1-dragon{left:9cqw;width:82cqw;bottom:8cqw;filter:drop-shadow(0 2cqw 2cqw #0008)}
+.r2-dragon{right:3.5cqw;top:62cqw;width:32cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0004)}
+.pg.r2 .p2-intro{width:56cqw}
+.pg.r2 .p2-side{font-size:2.7cqw}
+.pg.r3 .p3-text{top:21cqw;font-size:2.8cqw;line-height:1.42}
+.r3 .p3-disc{top:110cqw}
+.r3-photo{position:absolute;left:44cqw;right:5cqw;top:7cqw;aspect-ratio:1600/953;overflow:hidden;box-shadow:0 0 0 .4cqw var(--gold),0 1.4cqw 2.4cqw #0009}
+.r3-photo img{inset:0;width:100%;height:100%;object-fit:cover}
+.pg .r3-quote{position:absolute;left:44cqw;right:4cqw;top:52cqw;font:400 4.6cqw/1.4 "Playfair Display",serif;color:#efb796}
+.r3-quote b{display:block;font:italic 600 3.2cqw/1.3 "Playfair Display",serif;color:#f6e7c8;margin-top:1.6cqw}
+.r3-dragon{left:46cqw;width:50cqw;bottom:6cqw;filter:drop-shadow(0 1.4cqw 1.6cqw #000a)}
+.r4 .k4-arch img{object-position:0% 40%}
+.r4-dragon{left:4cqw;bottom:4cqw;width:34cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0004)}
+.r4 .k4-text{top:35cqw}
+.r5 .k5-photo img{object-position:4% 50%}
+.r6 .k6-photo img{object-position:60% 55%}
+.r7 .k7-grid{top:47cqw}
+.r7 .k7-card{min-height:30cqw}
+.r7 .k7-card b{font-size:4.6cqw;line-height:1.15}
+.r7 .k7-card i{margin:.8cqw 0 1.6cqw}
+.r8-dragon{right:5cqw;top:30cqw;width:23cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0008)}
+.r8 .k8-photo img{object-position:50% 38%}
+.r9 .g4{object-position:24% 50%}
+.r9 .g3{object-position:0% 50%}
+
 .pdf-only{display:none}.pdfmode .pdf-only{display:inline}.pdfmode .web-only{display:none}
 .pdfmode .kvid .play{font-size:3.4cqw}
 .pdfmode .zoom{padding:0;background:#000}.pdfmode .zoom .x{display:none}
@@ -545,11 +573,154 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 
 </template>
 
+<!-- ================= CATALOG: RỒNG GỐM THỜI LÝ ================= -->
+<template id="tpl-rong-ly">
+
+<!-- Trang 1: bìa trước -->
+<section class="pg maroon cover r1">
+  <div class="motif"></div>
+  <div class="cv-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="cv-title"><span class="goldtext">RỒNG GỐM</span></h2>
+  <p class="cv-sub"><i></i>THỜI LÝ<i></i></p>
+  <p class="cv-tag">Men cổ độc bản · Gốm cổ Luy Lâu</p>
+  <svg class="wave" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gwr" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 26 C30 22 55 6 100 4 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 26 C30 22 55 6 100 4" fill="none" stroke="url(#gwr)" stroke-width=".9"/>
+    <path d="M0 40 C35 38 60 37 100 34 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 40 C35 38 60 37 100 34" fill="none" stroke="url(#gwr)" stroke-width=".6"/>
+  </svg>
+  <img class="r1-dragon" src="img/rl-cover.webp" alt="Tượng Rồng Gốm Thời Lý men vàng cam, thân rồng uốn nhiều khúc trên đế sóng mây">
+</section>
+
+<!-- Trang 2: thành cổ Luy Lâu -->
+<section class="pg paper p2 r2">
+  <figure class="p2-hero"><img src="img/temple.webp" alt="Cổng đền cổ giữa hàng cây"><figcaption><span>Từ thành cổ</span><strong>LUY LÂU</strong></figcaption></figure>
+  <p class="p2-intro">Thành cổ Luy Lâu nằm ở vùng Thanh Khương, Thuận Thành, Bắc Ninh. Từ đầu thời Bắc thuộc, nơi đây là trị sở quận Giao Chỉ, một trung tâm chính trị, kinh tế và giao thương, đồng thời là trung tâm văn hóa, tôn giáo lớn và cổ xưa.</p>
+  <img class="r2-dragon" src="img/rl-cover.webp" alt="Tượng Rồng Gốm Thời Lý">
+  <figure class="p2-arc"><div><img src="img/artisan-portrait.webp" alt="Nghệ nhân Nguyễn Đăng Vông bên tác phẩm"></div><figcaption>Nghệ nhân quốc gia<b>Nguyễn Đăng Vông</b></figcaption></figure>
+  <p class="p2-side">Quanh thành cổ có chùa Tổ, Đình Tổ, nơi thờ Sĩ Nhiếp, Kinh Dương Vương và Man Nương. Hiện vật khai quật ở đây, trong đó có đồ gốm, trải dài từ thế kỷ 1 trước Công nguyên đến thế kỷ 14. Dòng gốm Luy Lâu có lịch sử khoảng 2.300 năm.</p>
+</section>
+
+<!-- Trang 3: biểu tượng quyền uy -->
+<section class="pg paper p3 r3">
+  <h2 class="kh narrow">Biểu tượng<br>quyền uy</h2>
+  <p class="p3-text just dc">Trong văn hóa Á Đông, Rồng gắn với hoàng gia và quyền uy: long bào, long đình, long sàng. Với người Việt, Rồng còn là niềm tự hào “Con Rồng cháu Tiên”. Rồng thời Lý mang vẻ đẹp rất riêng: thân uốn lượn mềm mại, đường nét thanh thoát, thần thái uy nghi mà không dữ tợn, gợi nhắc một thời hưng thịnh của Đại Việt.</p>
+  <span class="seal"></span>
+  <div class="p3-disc gold-marble"></div>
+  <div class="p3-panel maroon"></div>
+  <figure class="r3-photo"><img src="img/rl-real.webp" alt="Rồng Gốm Thời Lý trên kệ gỗ, ảnh chụp thực tế"></figure>
+  <p class="r3-quote">Quyền uy mà không áp chế,<br>mạnh mẽ mà vẫn thuận hòa<b>Tinh thần Rồng thời Lý</b></p>
+  <img class="r3-dragon" src="img/rl-cover.webp" alt="">
+</section>
+
+<!-- Trang 4: tạo hình -->
+<section class="pg paper p4 k4 r4">
+  <div class="motif"></div>
+  <h2 class="kh">Tạo hình thủ công<span>Thân rồng uốn khúc trên nền sóng mây</span></h2>
+  <figure class="k4-arch"><div><img src="img/rl-glaze.webp" alt="Cận cảnh đầu rồng với mào lửa và thân rồng chạm nổi"></div></figure>
+  <p class="k4-text just dc">Rồng Gốm Thời Lý là tác phẩm trưng bày nằm ngang. Thân rồng uốn thành nhiều khúc liên tiếp, đầu rồng với mào lửa vươn cao, bên dưới là dải sóng mây làm đế.</p>
+  <img class="r4-dragon" src="img/rl-cover.webp" alt="">
+  <div class="p4-box gold-marble"><p class="just dc">Từng khúc thân và vây được đắp thủ công liền mạch. Họa tiết chạm nổi và các khoảng rỗng tạo chiều sâu, giúp tác phẩm vừa mang dáng linh vật vừa có giá trị điêu khắc.</p></div>
+</section>
+
+<!-- Trang 5: men cổ -->
+<section class="pg paper k5 r5">
+  <h2 class="kh">Men cổ hỏa biến<span>Mỗi tác phẩm mang một diện mạo riêng</span></h2>
+  <div class="k5-col">
+    <p class="just dc">Chất men cổ làm từ tro cây dâu, vỏ trai, vỏ sò và khoáng chất thiên nhiên. Nghệ nhân vào men bằng tay, lớp men dày mỏng khác nhau theo từng vị trí.</p>
+    <p class="just dc">Lớp men hỏa biến cho sắc vàng cam ấm, chuyển nâu ở các khe đắp, làm nổi bật chiều sâu bề mặt và vẻ cổ kính.</p>
+    <p class="just dc">Màu men phụ thuộc vào lửa, nên mỗi đường vuốt, nét chạm và sắc độ men đều tạo nên một diện mạo khó lặp lại.</p>
+  </div>
+  <div class="k5-photo"><img src="img/rl-head.webp" alt="Cận cảnh đầu rồng và lớp men vàng cam"></div>
+  <div class="k5-box gold-marble"><p>Đất, lửa và men cổ<br>làm nên một tác phẩm độc bản</p></div>
+</section>
+
+<!-- Trang 6: người phục dựng -->
+<section class="pg maroon k6 r6">
+  <h2 class="kh"><small>Người phục dựng gốm cổ Luy Lâu</small><b class="goldtext">Nguyễn Đăng Vông</b></h2>
+  <div class="k6-cols">
+    <p class="just dc">Nghệ nhân quốc gia Nguyễn Đăng Vông dành nhiều năm nghiên cứu, tạo tác và hồi sinh gốm Luy Lâu. Sau quãng thất truyền khoảng 300 năm, ông phục dựng dòng gốm từ chất đất, kỹ thuật tạo hình đến bài men cổ đặc trưng.</p>
+    <p class="just">Ông được ghi nhận qua nhiều giải thưởng, triển lãm và chương trình làng nghề. Với Rồng Gốm Thời Lý, hình tượng rồng của mỹ thuật Đại Việt được tiếp nối bằng ngôn ngữ của đất, lửa và men cổ.</p>
+  </div>
+  <div class="k6-glow"></div>
+  <div class="k6-photo"><img src="img/rl-artisan.webp" alt="Nghệ nhân Nguyễn Đăng Vông đang đắp từng nét trên rồng bằng đất mộc"></div>
+  <svg class="k6-ring" viewBox="0 0 100 141.42" aria-label="Gìn giữ hình tượng Rồng Việt, tiếp nối khí phách Đại Việt">
+    <path id="rr6" d="M10 100 A40 40 0 0 1 90 100" fill="none"/>
+    <text><textPath href="#rr6" startOffset="50%" text-anchor="middle">Gìn giữ hình tượng Rồng Việt · tiếp nối khí phách Đại Việt</textPath></text>
+  </svg>
+</section>
+
+<!-- Trang 7: không gian trưng bày -->
+<section class="pg paper k7 r7">
+  <div class="motif"></div>
+  <h2 class="kh">Không gian trưng bày<span>Đưa tinh thần mỹ thuật Việt vào đời sống</span></h2>
+  <p class="k7-intro just">Trong thư phòng, phòng trà hay không gian sưu tầm, Rồng Gốm Thời Lý không chỉ để ngắm nhìn, mà còn là cách đưa tinh thần mỹ thuật Việt trở lại đời sống đương đại.</p>
+  <div class="k7-grid">
+    <div class="k7-card"><b>Đại sảnh, phòng khách</b><i>Điểm nhấn trang trọng</i><p>Dáng rồng nằm ngang gợi nhắc một thời hưng thịnh của Đại Việt.</p></div>
+    <div class="k7-card"><b>Phòng làm việc</b><i>Quyền uy và thuận hòa</i><p>Hình tượng của thiên thời, địa lợi, nhân hòa và một quyền lực có chính danh.</p></div>
+    <div class="k7-card"><b>Thư phòng, phòng trà</b><i>Vẻ cổ kính trầm ấm</i><p>Sắc men cổ thiên về nâu, hợp với không gian đọc sách và thưởng trà.</p></div>
+    <div class="k7-card"><b>Không gian sưu tầm</b><i>Tác phẩm độc bản</i><p>Chế tác thủ công trên nền gốm cổ Luy Lâu, mỗi tác phẩm một sắc men.</p></div>
+  </div>
+  <p class="k7-foot">Trưng bày Rồng Gốm Thời Lý là cách thể hiện bản lĩnh,<br>chiều sâu văn hóa và niềm tự hào dân tộc</p>
+</section>
+
+<!-- Trang 8: món quà -->
+<section class="pg maroon p6 k8 r8">
+  <h2 class="kh"><b class="goldtext">Món quà ý nghĩa</b><span>Cho người yêu lịch sử, doanh nhân và nhà sưu tầm</span></h2>
+  <div class="p6-cols">
+    <p class="just dc">Rồng Gốm Thời Lý là món quà biếu người yêu lịch sử, doanh nhân và nhà sưu tầm. Món quà gửi gắm hình tượng Rồng Việt và niềm tự hào “Con Rồng cháu Tiên”.</p>
+    <p class="just">Để giữ vẻ đẹp của men, dùng khăn mềm lau bụi, tránh va đập mạnh và không dùng chất tẩy rửa hóa học mạnh trên bề mặt men.</p>
+  </div>
+  <img class="r8-dragon" src="img/rl-cover.webp" alt="">
+  <dl class="k8-spec">
+    <div><dt>Chất liệu</dt><dd>Đất đỏ men cổ Luy Lâu</dd></div>
+    <div><dt>Tạo hình</dt><dd>Rồng uốn mình nằm ngang, đế sóng mây</dd></div>
+    <div><dt>Xuất xứ</dt><dd>Thuận Thành, Bắc Ninh</dd></div>
+    <div><dt>Tác giả</dt><dd>Nghệ nhân quốc gia Nguyễn Đăng Vông</dd></div>
+  </dl>
+  <div class="k8-photo"><img src="img/rl-scene1.webp" alt="Rồng Gốm Thời Lý trên bàn gỗ trong phòng trà"></div>
+</section>
+
+<!-- Trang 9: bộ ảnh -->
+<section class="pg white-marble p7 r9">
+  <div class="p7-strip maroon"></div>
+  <img class="g1" src="img/rl-scene3.webp" alt="Rồng Gốm Thời Lý trên án gỗ bên tủ gốm">
+  <img class="g2" src="img/rl-scene2.webp" alt="Rồng Gốm Thời Lý trên đế gỗ chạm">
+  <img class="g3" src="img/rl-glaze.webp" alt="Cận cảnh lớp men và họa tiết chạm nổi">
+  <img class="g4" src="img/rl-artisan.webp" alt="Nghệ nhân đắp rồng bằng đất mộc">
+  <img class="g5" src="img/rl-festival.webp" alt="Nghệ nhân Nguyễn Đăng Vông tại Festival Bảo tồn và Phát triển Làng nghề toàn cầu 2026">
+</section>
+
+<!-- Trang 10: video và bìa sau -->
+<section class="pg maroon k10">
+  <div class="motif"></div>
+  <div class="k10-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="k10-h"><span class="goldtext">Câu chuyện Rồng Gốm Thời Lý</span></h2>
+  <p class="k10-sub">Video giới thiệu tác phẩm</p>
+  <div class="kvid" style="background-image:url(img/rl-scene3.webp)" data-yt="W0enEp81CjE" data-start="12"><a class="play" href="https://www.youtube.com/watch?v=W0enEp81CjE&amp;t=12s" target="_blank" rel="noopener">Xem video trên YouTube</a></div>
+  <p class="k10-hint"><span class="web-only">Video tự chạy khi mở tới trang này, đang tắt tiếng. Bấm biểu tượng loa trong video để nghe.</span><span class="pdf-only">Bấm vào ảnh để xem video trên YouTube.</span></p>
+  <ul class="k10-links">
+    <li class="web"><a href="https://gomluylau.com/" target="_blank" rel="noopener">gomluylau.com</a></li>
+    <li>Hotline <a href="tel:0826083333">082.608.3333</a></li>
+    <li>Showroom V6-B03 Văn Phú, KĐT Văn Phú, Phường Kiến Hưng, TP Hà Nội</li>
+  </ul>
+  <div class="k10-qr"><img src="img/qr-gomluylau.png" alt="Mã QR mở gomluylau.com">Quét để vào gomluylau.com</div>
+  <svg class="k10-wave" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gbr" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11 V24 H0Z" fill="#efebe4"/>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11" fill="none" stroke="url(#gbr)" stroke-width=".8"/>
+  </svg>
+</section>
+
+</template>
+
 <script>
 {
 const CATALOGS=[
   {id:'trong-dong',name:'Trống Đồng Gốm Luy Lâu',tpl:'tpl-trong-dong'},
-  {id:'kim-duong',name:'Kim Dương Tụ Lộc',tpl:'tpl-kim-duong'}
+  {id:'kim-duong',name:'Kim Dương Tụ Lộc',tpl:'tpl-kim-duong'},
+  {id:'rong-ly',name:'Rồng Gốm Thời Lý',tpl:'tpl-rong-ly'}
   // Thêm sản phẩm mới: {id:'binh-tra',name:'Bình Trà Luy Lâu',tpl:'tpl-binh-tra'}
 ];
 const $=id=>document.getElementById(id);
