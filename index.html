@@ -317,6 +317,38 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .c9 .g4{object-position:50% 50%}
 .c9 .g5{object-position:30% 55%}
 
+/* ================= ĐẦU RỒNG THỜI LÝ ================= */
+.d1 .cv-title{font-size:11.6cqw}
+.d1 .cv-sub{font-size:6.2cqw;letter-spacing:.14em}
+.d1-head{left:23cqw;width:54cqw;bottom:7cqw;filter:drop-shadow(0 2.2cqw 2cqw #0008)}
+.d2-head{right:5cqw;top:58cqw;width:23cqw;filter:drop-shadow(0 1.4cqw 1.2cqw #0004)}
+.pg.d3 .p3-text{top:21cqw;font-size:2.75cqw;line-height:1.42}
+.d3 .p3-disc{top:112cqw}
+.d3 .seal{top:96cqw}
+.d3-photo{position:absolute;left:44cqw;right:5cqw;top:7cqw;aspect-ratio:1600/952;overflow:hidden;box-shadow:0 0 0 .4cqw var(--gold),0 1.4cqw 2.4cqw #0009}
+.d3-photo img{inset:0;width:100%;height:100%;object-fit:cover}
+.pg .d3-quote{position:absolute;left:44cqw;right:4cqw;top:50cqw;font:400 4.6cqw/1.4 "Playfair Display",serif;color:#efb796}
+.d3-quote b{display:block;font:italic 600 3.2cqw/1.3 "Playfair Display",serif;color:#f6e7c8;margin-top:1.6cqw}
+.d3-head{left:59cqw;width:28cqw;bottom:5cqw;filter:drop-shadow(0 1.4cqw 1.6cqw #000a)}
+.d4 .k4-arch img{object-position:50% 45%}
+.d4 .k4-text{top:35cqw}
+.d4-head{left:6cqw;bottom:4cqw;width:25cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0004)}
+.d5 .k5-photo{height:84cqw}
+.d5 .k5-box{top:116cqw}
+.d5 .k5-photo img{object-position:50% 30%}
+.d6 .k6-photo img{object-position:40% 35%}
+.d7 .k7-grid{top:47cqw}
+.d7 .k7-card{min-height:30cqw}
+.d7 .k7-card b{font-size:4.8cqw;line-height:1.15;white-space:nowrap}
+.d7 .k7-card i{margin:.8cqw 0 1.6cqw}
+.d8-head{right:6cqw;top:28cqw;width:20cqw;filter:drop-shadow(0 1.2cqw 1.2cqw #0008)}
+.d8 .k8-photo img{object-position:55% 15%}
+.d9 .g1{object-position:50% 50%}
+.d9 .g2{object-position:80% 50%}
+.d9 .g3{object-position:50% 50%}
+.d9 .g4{object-position:50% 50%}
+.d9 .g5{object-position:50% 0%}
+
 /* ================= SONG NGỮ: tiếng Anh chữ nhỏ dưới tiếng Việt ================= */
 .pg .en{display:block;font-style:italic;font-weight:400;font-size:.8em;line-height:1.3;margin-top:.4em;opacity:.8;letter-spacing:0;text-transform:none}
 .pg .k8-spec .en{font-size:.85em;margin-top:.15em}
@@ -916,13 +948,156 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 
 </template>
 
+<!-- ================= CATALOG: ĐẦU RỒNG THỜI LÝ ================= -->
+<template id="tpl-dau-rong">
+
+<!-- Trang 1: bìa trước -->
+<section class="pg maroon cover d1">
+  <div class="motif"></div>
+  <div class="cv-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="cv-title"><span class="goldtext">ĐẦU RỒNG</span></h2>
+  <p class="cv-sub"><i></i>THỜI LÝ<i></i></p>
+  <p class="cv-tag">Linh vật thư phòng · Gốm cổ Luy Lâu</p>
+  <svg class="wave" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gwd" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 26 C30 22 55 6 100 4 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 26 C30 22 55 6 100 4" fill="none" stroke="url(#gwd)" stroke-width=".9"/>
+    <path d="M0 40 C35 38 60 37 100 34 V46 H0Z" fill="#f4f1ec"/>
+    <path d="M0 40 C35 38 60 37 100 34" fill="none" stroke="url(#gwd)" stroke-width=".6"/>
+  </svg>
+  <img class="d1-head" src="img/dr-cut.webp" alt="Đầu Rồng Thời Lý bằng gốm Luy Lâu, mào và bờm vươn cao trên chân đế hình thang">
+</section>
+
+<!-- Trang 2: vùng đất cổ Luy Lâu -->
+<section class="pg paper p2 d2">
+  <figure class="p2-hero"><img src="img/temple.webp" alt="Cổng đền cổ giữa hàng cây"><figcaption><span>Từ vùng đất cổ</span><strong>LUY LÂU</strong></figcaption></figure>
+  <p class="p2-intro">Gốm Luy Lâu gắn với vùng Dâu, Thuận Thành, Bắc Ninh. Chỉ trong vài cây số vuông nơi đây có chùa Tổ, Đình Tổ, nơi thờ Nam Giao học tổ Sĩ Nhiếp, Thủy tổ Kinh Dương Vương và Phật tổ Man Nương. Dòng gốm có lịch sử khoảng 2.300 năm, từng thất truyền khoảng 300 năm.<span class="en">Luy Lâu ceramics come from the Dâu region of Thuận Thành, Bắc Ninh. The tradition is about 2,300 years old and was lost for some 300 years.</span></p>
+  <img class="d2-head" src="img/dr-cut.webp" alt="Đầu Rồng Thời Lý">
+  <figure class="p2-arc"><div><img src="img/artisan-portrait.webp" alt="Nghệ nhân Nguyễn Đăng Vông bên tác phẩm"></div><figcaption>Nghệ nhân quốc gia<b>Nguyễn Đăng Vông</b></figcaption></figure>
+  <p class="p2-side">Qua nhiều thăng trầm, dòng gốm cổ được Nghệ nhân quốc gia <b>Nguyễn Đăng Vông</b> dành tâm huyết nghiên cứu, phục dựng và đưa trở lại đời sống. Đầu Rồng Thời Lý là một tác phẩm trong hành trình ấy.<span class="en">Revived by National Artisan Nguyễn Đăng Vông. Đầu Rồng Thời Lý is one piece of that journey.</span></p>
+</section>
+
+<!-- Trang 3: khí phách người Việt -->
+<section class="pg paper p3 d3">
+  <h2 class="kh narrow">Khí phách<br>người Việt</h2>
+  <p class="p3-text dc">Trong kiến trúc xưa, đầu rồng từng hiện diện tại bờ hồi, mái nhà, cung đình hay bệ cửa. Đó không chỉ là chi tiết trang trí, mà còn gợi lên bản lĩnh, nền độc lập và tinh thần tự cường của người Việt. Hình tượng ấy còn gợi sự huyền biến của âm dương và khí chất của người quân tử.<span class="en">In old architecture, dragon heads crowned gables, roofs, palaces and doorsteps, a sign of Vietnamese independence and self-reliance.</span></p>
+  <span class="seal"></span>
+  <div class="p3-disc gold-marble"></div>
+  <div class="p3-panel maroon"></div>
+  <figure class="d3-photo"><img src="img/dr-real.webp" alt="Đầu Rồng Thời Lý bên hũ gốm trên khay gỗ, ảnh chụp thực tế"></figure>
+  <p class="d3-quote">Tự lập, tự lực,<br>sống hòa<br>mà không nhu nhược<b>Tinh thần người Việt</b></p>
+  <img class="d3-head" src="img/dr-cut.webp" alt="">
+</section>
+
+<!-- Trang 4: tạo hình -->
+<section class="pg paper p4 k4 d4">
+  <div class="motif"></div>
+  <h2 class="kh">Tạo hình thủ công<span>Chỉ riêng phần đầu đã đủ thần thái</span></h2>
+  <figure class="k4-arch"><div><img src="img/dr-table.webp" alt="Đầu Rồng Thời Lý trên bàn gỗ"></div></figure>
+  <p class="k4-text dc">Theo Nghệ nhân quốc gia Nguyễn Đăng Vông, vẻ đẹp của Rồng thời Lý không nhất thiết phải thể hiện bằng toàn bộ thân rồng. Chỉ riêng phần đầu với mào, vòi, nanh và bờm tóc uyển chuyển đã đủ tạo nên một hình tượng hoàn chỉnh, giàu thần thái.<span class="en">In the artisan's view, the head alone, with crest, snout, fangs and flowing mane, carries the full spirit of the Lý dragon.</span></p>
+  <img class="d4-head" src="img/dr-cut.webp" alt="">
+  <div class="p4-box gold-marble"><p class="just dc">Đầu rồng vươn cao với những lớp sừng và bờm cuộn mở. Mắt, miệng, vảy cùng các dải hoa văn đắp nổi tạo nên nhịp chuyển động đầy sinh khí. Chân đế phủ họa tiết đan xen, giữ cho tổng thể vững chãi như một mảnh kiến trúc cổ.<span class="en">Horns, curling mane, eyes and scales in hand-applied relief, set on a patterned base.</span></p></div>
+</section>
+
+<!-- Trang 5: men cổ -->
+<section class="pg paper k5 d5">
+  <h2 class="kh">Men cổ Luy Lâu<span>Nâu đất, vàng cổ và xanh ô-liu</span></h2>
+  <div class="k5-col">
+    <p class="just dc">Đầu Rồng được tạo từ đất sét đỏ kết hợp men gốm cổ Luy Lâu. Lớp men trầm ấm biến chuyển tự nhiên giữa nâu đất, vàng cổ và xanh ô-liu.<span class="en">Red clay with traditional Luy Lâu glaze in earth brown, antique gold and olive green.</span></p>
+    <p class="just dc">Mỗi lần qua lửa, sắc men lại có những chuyển động riêng, khiến mỗi bề mặt và mỗi điểm bắt sáng mang một diện mạo riêng.<span class="en">Each firing moves the glaze differently, so every surface catches the light in its own way.</span></p>
+    <p class="just dc">Không có hai sản phẩm thủ công hoàn toàn giống nhau. Đó chính là tính độc bản của Gốm Luy Lâu.<span class="en">No two handmade pieces are alike.</span></p>
+  </div>
+  <div class="k5-photo"><img src="img/dr-head.webp" alt="Đầu Rồng Thời Lý, lớp men nâu đất loang xanh ô-liu"></div>
+  <div class="k5-box gold-marble"><p>Đất, men, lửa và bàn tay nghệ nhân<br>cùng tạo nên một tác phẩm độc bản</p></div>
+</section>
+
+<!-- Trang 6: người phục dựng -->
+<section class="pg maroon k6 d6">
+  <h2 class="kh"><small>Người phục dựng gốm cổ Luy Lâu</small><b class="goldtext">Nguyễn Đăng Vông</b></h2>
+  <div class="k6-cols">
+    <p class="just dc">Dòng gốm cổ Luy Lâu có lịch sử khoảng 2.300 năm, từng thất truyền khoảng 300 năm. Nghệ nhân quốc gia Nguyễn Đăng Vông đã dành nhiều tâm huyết nghiên cứu và phục dựng dòng gốm ấy.<span class="en">National Artisan Nguyễn Đăng Vông revived the 2,300-year-old Luy Lâu tradition after some 300 years of loss.</span></p>
+    <p class="just">Qua bàn tay ông, hình tượng đầu rồng thời Lý được phục dựng trên chất liệu gốm cổ, mang sắc men trầm mặc, cổ kính nhưng vẫn sang trọng.<span class="en">In his hands the Lý dragon head returns in antique, refined glaze.</span></p>
+  </div>
+  <div class="k6-glow"></div>
+  <div class="k6-photo"><img src="img/dr-artisan.webp" alt="Nghệ nhân quốc gia Nguyễn Đăng Vông"></div>
+  <svg class="k6-ring" viewBox="0 0 100 141.42" aria-label="Đất, men, lửa và bàn tay nghệ nhân, khí phách Việt">
+    <path id="dr6" d="M10 103 A40 40 0 0 1 90 103" fill="none"/>
+    <text><textPath href="#dr6" startOffset="50%" text-anchor="middle">Đất, men, lửa và bàn tay nghệ nhân · khí phách Việt</textPath></text>
+  </svg>
+</section>
+
+<!-- Trang 7: linh vật thư phòng -->
+<section class="pg paper k7 d7">
+  <div class="motif"></div>
+  <h2 class="kh">Linh vật thư phòng<span>Dấu ấn của lịch sử và thẩm mỹ Việt</span></h2>
+  <p class="k7-intro just">Không cần một kích thước đồ sộ để tạo nên khí chất. Đầu Rồng Thời Lý đặc biệt hợp với thư phòng, phòng trà, tủ trưng bày cổ vật và không gian sưu tầm.<span class="en">Small in size, strong in presence: for the study, tea room, display cabinet or collection.</span></p>
+  <div class="k7-grid">
+    <div class="k7-card"><b>Thư phòng</b><i>Bên bàn sách</i><p>Linh vật đặt cạnh bàn viết, gợi khí chất của người quân tử.<span class="en">A scholar's companion on the writing desk.</span></p></div>
+    <div class="k7-card"><b>Phòng trà</b><i>Trầm mặc, cổ kính</i><p>Sắc men nâu đất, xanh ô-liu hòa cùng ấm chén và đồ gỗ.<span class="en">Its earthy glaze suits tea ware and wood.</span></p></div>
+    <div class="k7-card"><b>Tủ trưng bày</b><i>Bên những cổ vật</i><p>Dáng vươn cao như một mảnh kiến trúc cổ được đánh thức từ đất.<span class="en">Like a piece of old architecture woken from the earth.</span></p></div>
+    <div class="k7-card"><b>Sưu tầm</b><i>Tác phẩm độc bản</i><p>Chế tác thủ công, mỗi tác phẩm một sắc độ men riêng.<span class="en">Handmade, each with its own glaze.</span></p></div>
+  </div>
+  <p class="k7-foot">Một linh vật Việt không chỉ là vật trang trí,<br>mà còn là dấu ấn của lịch sử và thẩm mỹ Việt</p>
+</section>
+
+<!-- Trang 8: món quà và thông số -->
+<section class="pg maroon p6 k8 d8">
+  <h2 class="kh"><b class="goldtext">Món quà ý nghĩa</b><span>Cho người yêu lịch sử và mỹ thuật cổ</span></h2>
+  <div class="p6-cols">
+    <p class="just dc">Đầu Rồng Thời Lý là món quà gửi gắm khí phách Việt và niềm tự hào về một giai đoạn rực rỡ của mỹ thuật Đại Việt.<span class="en">A gift carrying Vietnamese spirit and the golden age of Đại Việt art.</span></p>
+    <p class="just">Để giữ vẻ đẹp của men, dùng khăn mềm lau bụi, tránh va đập mạnh và không dùng chất tẩy rửa hóa học mạnh trên bề mặt men.<span class="en">Care: dust with a soft cloth, avoid hard knocks and harsh chemical cleaners.</span></p>
+  </div>
+  <img class="d8-head" src="img/dr-cut.webp" alt="">
+  <dl class="k8-spec">
+    <div><dt>Chất liệu</dt><dd>Đất sét đỏ, men gốm cổ Luy Lâu<span class="en">Red clay, traditional Luy Lâu glaze</span></dd></div>
+    <div><dt>Kích thước</dt><dd>Cao 21 cm, rộng 11 cm<span class="en">Height 21 cm, width 11 cm</span></dd></div>
+    <div><dt>Xuất xứ</dt><dd>Thuận Thành, Bắc Ninh<span class="en">Made in Thuận Thành, Bắc Ninh, Vietnam</span></dd></div>
+    <div><dt>Tác giả</dt><dd>Nghệ nhân quốc gia Nguyễn Đăng Vông<span class="en">By National Artisan Nguyễn Đăng Vông</span></dd></div>
+  </dl>
+  <div class="k8-photo"><img src="img/dr-display.webp" alt="Đầu Rồng Thời Lý trưng bày cùng tượng Thần Tài và trống đồng gốm"></div>
+</section>
+
+<!-- Trang 9: bộ ảnh -->
+<section class="pg white-marble p7 d9">
+  <div class="p7-strip maroon"></div>
+  <img class="g1" src="img/dr-detail.webp" alt="Cận cảnh mắt, vòi và bờm rồng">
+  <img class="g2" src="img/dr-real.webp" alt="Đầu Rồng Thời Lý trên khay gỗ">
+  <img class="g3" src="img/dr-display-2.webp" alt="Đầu Rồng Thời Lý tại một buổi trưng bày">
+  <img class="g4" src="img/dr-table.webp" alt="Đầu Rồng Thời Lý trên bàn gỗ trong phòng trà">
+  <img class="g5" src="img/dr-head.webp" alt="Đầu Rồng Thời Lý nhìn chính diện">
+</section>
+
+<!-- Trang 10: video và bìa sau -->
+<section class="pg maroon k10 d10">
+  <div class="motif"></div>
+  <div class="k10-top"><span class="seal"></span><b>LUY LÂU</b></div>
+  <h2 class="k10-h"><span class="goldtext">Câu chuyện Đầu Rồng Thời Lý</span></h2>
+  <p class="k10-sub">Khí phách Việt trong chất men cổ Luy Lâu</p>
+  <div class="kvid" style="background-image:url(img/dr-real.webp)" data-yt="pslauc4H54U"><a class="play" href="https://www.youtube.com/watch?v=pslauc4H54U" target="_blank" rel="noopener">Xem video trên YouTube</a></div>
+  <p class="k10-hint"><span class="web-only">Video tự chạy khi mở tới trang này, đang tắt tiếng. Bấm biểu tượng loa trong video để nghe.<span class="en">The video plays muted on this page. Tap the speaker icon for sound.</span></span><span class="pdf-only">Bấm vào ảnh để xem video trên YouTube.<span class="en">Tap the image to watch on YouTube.</span></span></p>
+  <ul class="k10-links">
+    <li class="web"><a href="https://gomluylau.com/" target="_blank" rel="noopener">gomluylau.com</a></li>
+    <li>Hotline <a href="tel:0826083333">082.608.3333</a></li>
+    <li>Showroom V6-B03 Văn Phú, KĐT Văn Phú, Phường Kiến Hưng, TP Hà Nội</li>
+  </ul>
+  <div class="k10-qr"><img src="img/qr-gomluylau.png" alt="Mã QR mở gomluylau.com">Quét để vào gomluylau.com<span class="en">Scan to visit</span></div>
+  <svg class="k10-wave" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="gbd" x1="0" x2="1"><stop offset="0" stop-color="#b98a3c"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#b98a3c"/></linearGradient></defs>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11 V24 H0Z" fill="#efebe4"/>
+    <path d="M0 14 C25 10 50 18 72 16 C86 15 94 12 100 11" fill="none" stroke="url(#gbd)" stroke-width=".8"/>
+  </svg>
+</section>
+
+</template>
+
 <script>
 {
 const CATALOGS=[
   {id:'trong-dong',name:'Trống Đồng Gốm Luy Lâu',tpl:'tpl-trong-dong'},
   {id:'kim-duong',name:'Kim Dương Tụ Lộc',tpl:'tpl-kim-duong'},
   {id:'rong-ly',name:'Rồng Gốm Thời Lý',tpl:'tpl-rong-ly'},
-  {id:'trong-dong-co-loa',name:'Trống Đồng Cổ Loa',tpl:'tpl-trong-dong-co-loa'}
+  {id:'trong-dong-co-loa',name:'Trống Đồng Cổ Loa',tpl:'tpl-trong-dong-co-loa'},
+  {id:'dau-rong',name:'Đầu Rồng Thời Lý',tpl:'tpl-dau-rong'}
   // Thêm sản phẩm mới: {id:'binh-tra',name:'Bình Trà Luy Lâu',tpl:'tpl-binh-tra'}
 ];
 const $=id=>document.getElementById(id);
