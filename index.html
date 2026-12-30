@@ -254,6 +254,8 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 
 .pdf-only{display:none}.pdfmode .pdf-only{display:inline}.pdfmode .web-only{display:none}
 .pdfmode .kvid .play{font-size:3.4cqw}
+.pdfmode .zoom{padding:0;background:#000}.pdfmode .zoom .x{display:none}
+.pdfmode .zoom .pgbox{width:calc(100vh / 1.4142);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
 @media (max-width:640px){header{padding:8px 12px}header h1{font-size:15px}nav{margin-left:0;width:100%}.hint{display:none}}
 </style>
@@ -679,6 +681,7 @@ function route(){
 addEventListener('hashchange',route);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();render(true)},120)});
 route();
+if(PDFMODE){const m=location.search.match(/[?&]p=(\d+)/);if(m){single=true;cur=+m[1];k=Math.floor(cur/2);render(true);openZoom()}}
 }
 </script>
 </body>
