@@ -252,6 +252,8 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .k10-qr img{position:relative!important;display:block!important;width:100%;border-radius:.8cqw;margin-bottom:1cqw}
 .k10-wave{position:absolute;left:0;bottom:0;width:100%;height:24cqw}
 
+.pdf-only{display:none}.pdfmode .pdf-only{display:inline}.pdfmode .web-only{display:none}
+.pdfmode .kvid .play{font-size:3.4cqw}
 @media (prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
 @media (max-width:640px){header{padding:8px 12px}header h1{font-size:15px}nav{margin-left:0;width:100%}.hint{display:none}}
 </style>
@@ -524,8 +526,8 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
   <div class="k10-top"><span class="seal"></span><b>LUY LÂU</b></div>
   <h2 class="k10-h"><span class="goldtext">Câu chuyện Kim Dương Tụ Lộc</span></h2>
   <p class="k10-sub">Video giới thiệu tác phẩm</p>
-  <div class="kvid" data-yt="1jdwbX5JJZg" data-start="319"><a class="play" href="https://www.youtube.com/watch?v=1jdwbX5JJZg&amp;t=319s" target="_blank" rel="noopener">Xem video</a></div>
-  <p class="k10-hint">Video tự chạy khi mở tới trang này, đang tắt tiếng. Bấm biểu tượng loa trong video để nghe.</p>
+  <div class="kvid" data-yt="1jdwbX5JJZg" data-start="319"><a class="play" href="https://www.youtube.com/watch?v=1jdwbX5JJZg&amp;t=319s" target="_blank" rel="noopener">Xem video trên YouTube</a></div>
+  <p class="k10-hint"><span class="web-only">Video tự chạy khi mở tới trang này, đang tắt tiếng. Bấm biểu tượng loa trong video để nghe.</span><span class="pdf-only">Bấm vào ảnh để xem video trên YouTube.</span></p>
   <ul class="k10-links">
     <li class="web"><a href="https://gomluylau.com/" target="_blank" rel="noopener">gomluylau.com</a></li>
     <li>Hotline <a href="tel:0826083333">082.608.3333</a></li>
@@ -607,8 +609,10 @@ function render(instant){
 }
 
 const ytSrc=(id,t)=>`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0${t?'&start='+t:''}`;
+const PDFMODE=/[?&]pdf\b/.test(location.search);
+if(PDFMODE)document.documentElement.classList.add('pdfmode');
 function mountVideo(slot){
-  if(slot.querySelector('iframe'))return;
+  if(PDFMODE||slot.querySelector('iframe'))return;
   const f=document.createElement('iframe');
   f.src=ytSrc(slot.dataset.yt,slot.dataset.start);f.title='Video giới thiệu';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   slot.append(f);
