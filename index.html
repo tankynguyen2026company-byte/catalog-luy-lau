@@ -416,7 +416,7 @@ main{flex:1;display:grid;place-items:center;padding:6px 12px;position:relative}
 .pdfmode .zoom{padding:0;background:#000}.pdfmode .zoom .x{display:none}
 .pdfmode .zoom .pgbox{width:calc(100vh / 1.4142);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
-@media (max-width:640px){header{padding:8px 12px}header h1{font-size:15px}nav{margin-left:0;width:100%;flex-wrap:wrap;gap:6px}nav a{min-height:36px;padding:6px 12px;font-size:14px}.hint{display:none}}
+@media (max-width:640px){header{padding:8px 12px}header h1{font-size:15px}nav{margin:0 -12px;width:calc(100% + 24px);padding:0 12px 2px;flex-wrap:nowrap;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 12px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 26px),transparent)}nav::-webkit-scrollbar{display:none}nav a{min-height:36px;padding:6px 12px;font-size:14px;scroll-snap-align:center}.hint{display:none}}
 </style>
 </head>
 <body>
@@ -1305,6 +1305,7 @@ function build(cat){
   k=0;cur=1;
   document.title='Catalog '+cat.name;
   $('cats').innerHTML=CATALOGS.map(c=>`<a href="#${c.id}"${c.id===cat.id?' aria-current="page"':''}>${c.name}</a>`).join('');
+  {const nv=$('cats'),a=nv.querySelector('[aria-current]');if(a&&nv.scrollWidth>nv.clientWidth){const nr=nv.getBoundingClientRect(),ar=a.getBoundingClientRect();nv.scrollLeft+=ar.left-nr.left-(nr.width-ar.width)/2}}
   layout();render(true);
 }
 
